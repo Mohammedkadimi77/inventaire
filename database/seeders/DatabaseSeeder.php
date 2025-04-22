@@ -20,12 +20,18 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         User::factory()->create([
-            'name' => 'mohammed',
+            'name' => 'Admin',
             'email' => 'admin@example.invalid',
             'password' => Hash::make(\Illuminate\Support\Str::random(48)),
             'role' => 'admin',
         ]);
 
+        User::factory()->create([
+            'name' => 'User',
+            'email' => 'user@example.invalid',
+            'password' => Hash::make(\Illuminate\Support\Str::random(48)),
+            'role' => 'user',
+        ]);
         equipments::factory(100)->create();
         requests::factory(90)->create();
         tickets::factory(100)->create();
